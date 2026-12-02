@@ -14,6 +14,7 @@ load_dotenv(ROOT_DIR / ".env")
 class Settings:
     openai_api_key: str | None
     database_url: str
+    database_connect_timeout: int
     data_dir: Path
     generation_model: str
     embedding_model: str
@@ -31,6 +32,7 @@ class Settings:
                 "DATABASE_URL",
                 "postgresql+psycopg://rag:rag@localhost:5432/rag",
             ),
+            database_connect_timeout=int(os.getenv("DATABASE_CONNECT_TIMEOUT", "10")),
             data_dir=data_dir,
             generation_model=os.getenv("OPENAI_GENERATION_MODEL", "gpt-5.6-terra"),
             embedding_model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),

@@ -214,7 +214,7 @@ class Datastore(BaseDatastore):
         self.engine = create_engine(
             self.settings.database_url,
             pool_pre_ping=True,
-            connect_args={"connect_timeout": 3},
+            connect_args={"connect_timeout": self.settings.database_connect_timeout},
         )
         self._client: OpenAI | None = None
 
