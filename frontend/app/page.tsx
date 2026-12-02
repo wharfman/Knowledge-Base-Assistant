@@ -1,8 +1,19 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+// Assistant answers are Markdown. Raw HTML is never rendered (react-markdown's default),
+// which matters because answers are built from untrusted retrieved text.
+const markdownComponents: Components = {
+  table: ({ node: _node, ...props }) => (
+    <div className="table-scroll"><table {...props} /></div>
+  ),
+  a: ({ node: _node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
+};
 
 type Source = {
   source: string;
@@ -217,7 +228,15 @@ export default function Home() {
                 <article className={`message ${message.role}`} key={message.id}>
                   {message.role === "assistant" && <div className="assistant-mark"><Icon name="spark" size={16} /></div>}
                   <div className="message-body">
-                    <div className="message-content">{message.content}</div>
+                    {message.role === "assistant" ? (
+                      <div className="message-content markdown">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                          {message.content}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      <div className="message-content">{message.content}</div>
+                    )}
                     {message.sources && message.sources.length > 0 && (
                       <details className="sources">
                         <summary>{message.sources.length} retrieved sources</summary>

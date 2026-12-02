@@ -70,6 +70,25 @@ button { color: inherit; }
 .message.assistant .message-body { width: min(100%, 710px); padding-top: 1px; }
 .assistant-mark { flex: 0 0 29px; width: 29px; height: 29px; border: 1px solid #e2d8ce; border-radius: 9px; background: #f3ece6; }
 .message-content { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.72; }
+.message-content.markdown { white-space: normal; overflow-wrap: break-word; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown p, .markdown ul, .markdown ol, .markdown pre, .markdown blockquote, .markdown .table-scroll { margin: 0 0 12px; }
+.markdown ul, .markdown ol { padding-left: 22px; }
+.markdown li + li { margin-top: 3px; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 650; line-height: 1.4; }
+.markdown a { color: var(--accent); }
+.markdown blockquote { padding-left: 12px; border-left: 3px solid #ddd8cd; color: #6f6b63; }
+.markdown code { padding: 1px 5px; border-radius: 4px; background: #efebe3; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+.markdown pre { padding: 12px 14px; overflow-x: auto; border: 1px solid #e1ded5; border-radius: 8px; background: #f5f2ec; }
+.markdown pre code { padding: 0; background: none; }
+.markdown .table-scroll { overflow-x: auto; border: 1px solid #e1ded5; border-radius: 8px; background: rgba(255,255,255,.5); }
+.markdown table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.5; }
+.markdown th, .markdown td { padding: 8px 11px; border-bottom: 1px solid #e8e4db; text-align: left; vertical-align: top; }
+.markdown th { background: #f1ede5; font-weight: 650; white-space: nowrap; }
+.markdown tr:last-child td { border-bottom: 0; }
+.markdown td + td, .markdown th + th { border-left: 1px solid #ebe7de; }
+.markdown td code { white-space: nowrap; }
 .sources { margin-top: 18px; }
 .sources summary { color: #77736b; font-size: 11px; cursor: pointer; user-select: none; }
 .source-list { display: grid; gap: 6px; margin-top: 9px; }
